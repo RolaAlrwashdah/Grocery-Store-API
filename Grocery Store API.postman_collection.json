@@ -1,0 +1,920 @@
+{
+	"info": {
+		"_postman_id": "61268a3f-d051-435d-9d51-77fc65fcb356",
+		"name": "Grocery Store API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "43215903"
+	},
+	"item": [
+		{
+			"name": "get All products",
+			"item": [
+				{
+					"name": "Positive Tests",
+					"item": [
+						{
+							"name": "TC-PROD-001: Get All Products",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response is an array\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    pm.expect(jsonData).to.be.an('array');\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Returns maximum 20 products by default\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    pm.expect(jsonData.length).to.be.at.most(20);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Each product has required fields\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    jsonData.forEach(function(product) {\r",
+											"        pm.expect(product).to.have.property('id');\r",
+											"        pm.expect(product).to.have.property('category');\r",
+											"        pm.expect(product).to.have.property('name');\r",
+											"        pm.expect(product).to.have.property('inStock');\r",
+											"    });\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Product id is a number\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    if (jsonData.length > 0) {\r",
+											"        pm.expect(jsonData[0].id).to.be.a('number');\r",
+											"    }\r",
+											"});\r",
+											"\r",
+											"pm.test(\"inStock is boolean\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    if (jsonData.length > 0) {\r",
+											"        pm.expect(jsonData[0].inStock).to.be.a('boolean');\r",
+											"    }\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseurl}}/products",
+									"host": [
+										"{{baseurl}}"
+									],
+									"path": [
+										"products"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "TC-PROD-002: Get Products by Category - Coffee",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"All products are coffee category\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    jsonData.forEach(function(product) {\r",
+											"        pm.expect(product.category).to.eql(\"coffee\");\r",
+											"    });\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Response contains products\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    pm.expect(jsonData.length).to.be.above(0);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseurl}}/products?category=coffee",
+									"host": [
+										"{{baseurl}}"
+									],
+									"path": [
+										"products"
+									],
+									"query": [
+										{
+											"key": "category",
+											"value": "coffee"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "TC-PROD-009: Limit Results to 5",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Returns exactly 5 products\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    pm.expect(jsonData).to.have.lengthOf(5);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseurl}}/products?results=5",
+									"host": [
+										"{{baseurl}}"
+									],
+									"path": [
+										"products"
+									],
+									"query": [
+										{
+											"key": "results",
+											"value": "5"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "TC-PROD-010: Limit Results to 1 (Minimum)",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseurl}}/products?results=1",
+									"host": [
+										"{{baseurl}}"
+									],
+									"path": [
+										"products"
+									],
+									"query": [
+										{
+											"key": "results",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "TC-PROD-011: Limit Results to 20 (Maximum)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Returns at most 20 products\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    pm.expect(jsonData.length).to.be.at.most(20);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseurl}}/products?results=20",
+									"host": [
+										"{{baseurl}}"
+									],
+									"path": [
+										"products"
+									],
+									"query": [
+										{
+											"key": "results",
+											"value": "20"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "TC-PROD-012: Filter Available Products Only (True)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"All products are in stock\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    jsonData.forEach(function(product) {\r",
+											"        pm.expect(product.inStock).to.be.true;\r",
+											"    });\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseurl}}/products?available=true",
+									"host": [
+										"{{baseurl}}"
+									],
+									"path": [
+										"products"
+									],
+									"query": [
+										{
+											"key": "available",
+											"value": "true"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "TC-PROD-013: Filter Unavailable Products (False)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"All products are out of stock\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    jsonData.forEach(function(product) {\r",
+											"        pm.expect(product.inStock).to.be.false;\r",
+											"    });\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseurl}}/products?available=false",
+									"host": [
+										"{{baseurl}}"
+									],
+									"path": [
+										"products"
+									],
+									"query": [
+										{
+											"key": "available",
+											"value": "false"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "TC-PROD-014: Combine Multiple Parameters",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Returns at most 5 products\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    pm.expect(jsonData.length).to.be.at.most(5);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"All products are Fresh-Produce category\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    jsonData.forEach(function(product) {\r",
+											"        pm.expect(product.category).to.eql(\"fresh-produce\");\r",
+											"        pm.expect(product.inStock).to.be.false;\r",
+											"    });\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseurl}}/products?category=fresh-produce&results=6&available=false",
+									"host": [
+										"{{baseurl}}"
+									],
+									"path": [
+										"products"
+									],
+									"query": [
+										{
+											"key": "category",
+											"value": "fresh-produce"
+										},
+										{
+											"key": "results",
+											"value": "6"
+										},
+										{
+											"key": "available",
+											"value": "false"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Negative Test",
+					"item": [
+						{
+							"name": "TC-PROD-015: Invalid Category",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseurl}}/products?category=invalid-category",
+									"host": [
+										"{{baseurl}}"
+									],
+									"path": [
+										"products"
+									],
+									"query": [
+										{
+											"key": "category",
+											"value": "invalid-category"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "TC-PROD-016: Results Below Minimum (0)",
+							"request": {
+								"method": "GET",
+								"header": []
+							},
+							"response": []
+						},
+						{
+							"name": "TC-PROD-017: Results Above Maximum (21)",
+							"request": {
+								"method": "GET",
+								"header": []
+							},
+							"response": []
+						},
+						{
+							"name": "TC-PROD-018: Negative Results Value",
+							"request": {
+								"method": "GET",
+								"header": []
+							},
+							"response": []
+						},
+						{
+							"name": "TC-PROD-019: Non-Numeric Results Value",
+							"request": {
+								"method": "GET",
+								"header": []
+							},
+							"response": []
+						},
+						{
+							"name": "TC-PROD-020: Invalid catogory Value",
+							"request": {
+								"method": "GET",
+								"header": []
+							},
+							"response": []
+						},
+						{
+							"name": "TC-013: Case Sensitivity - Category",
+							"request": {
+								"method": "GET",
+								"header": []
+							},
+							"response": []
+						},
+						{
+							"name": "TC-017: XSS Attempt",
+							"request": {
+								"method": "GET",
+								"header": []
+							},
+							"response": []
+						},
+						{
+							"name": "TC-019: Category Values Valid",
+							"request": {
+								"method": "GET",
+								"header": []
+							},
+							"response": []
+						},
+						{
+							"name": "TC-020: No Duplicate IDs",
+							"request": {
+								"method": "GET",
+								"header": []
+							},
+							"response": []
+						},
+						{
+							"name": "New Request",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Parameter order doesn't matter\", (done) => {\r",
+											"    const baseUrl = pm.environment.get(\"baseurl\") || \"https://simple-grocery-store-api.click\";\r",
+											"    console.log(\"Using baseUrl:\", baseUrl);\r",
+											"\r",
+											"    const url1 = `${baseUrl}/products?category=coffee&results=5`;\r",
+											"    const url2 = `${baseUrl}/products?results=5&category=coffee`;\r",
+											"\r",
+											"    pm.sendRequest(url1, (err, res1) => {\r",
+											"        if (err) {\r",
+											"            console.error(\"Error in first request:\", err);\r",
+											"            return done(err);\r",
+											"        }\r",
+											"\r",
+											"        pm.sendRequest(url2, (err2, res2) => {\r",
+											"            if (err2) {\r",
+											"                console.error(\"Error in second request:\", err2);\r",
+											"                return done(err2);\r",
+											"            }\r",
+											"\r",
+											"            const body1 = res1.json();\r",
+											"            const body2 = res2.json();\r",
+											"\r",
+											"            try {\r",
+											"                pm.expect(JSON.stringify(body1)).to.eql(JSON.stringify(body2));\r",
+											"                console.log(\"✅ Responses are identical\");\r",
+											"            } catch (e) {\r",
+											"                console.warn(\"❌ Responses differ\");\r",
+											"                console.warn(\"Response 1:\", body1);\r",
+											"                console.warn(\"Response 2:\", body2);\r",
+											"                throw e;\r",
+											"            }\r",
+											"\r",
+											"            done();\r",
+											"        });\r",
+											"    });\r",
+											"});\r",
+											"\r",
+											"\r",
+											"\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseurl}}/products?category=coffee&results=5",
+									"host": [
+										"{{baseurl}}"
+									],
+									"path": [
+										"products"
+									],
+									"query": [
+										{
+											"key": "category",
+											"value": "coffee"
+										},
+										{
+											"key": "results",
+											"value": "5"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "get a product",
+			"item": [
+				{
+					"name": "get product by id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseurl}}/products/:productId",
+							"host": [
+								"{{baseurl}}"
+							],
+							"path": [
+								"products",
+								":productId"
+							],
+							"variable": [
+								{
+									"key": "productId",
+									"value": "{{productId-env}}",
+									"type": "string"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "create new cart",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseurl}}/carts",
+					"host": [
+						"{{baseurl}}"
+					],
+					"path": [
+						"carts"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add items to the cart",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n   \"productId\": {{productId-env}}\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseurl}}/carts/:cartId/items",
+					"host": [
+						"{{baseurl}}"
+					],
+					"path": [
+						"carts",
+						":cartId",
+						"items"
+					],
+					"variable": [
+						{
+							"key": "cartId",
+							"value": "{{cartid-env}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get cart items",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseurl}}/carts/:cartId/items",
+					"host": [
+						"{{baseurl}}"
+					],
+					"path": [
+						"carts",
+						":cartId",
+						"items"
+					],
+					"variable": [
+						{
+							"key": "cartId",
+							"value": "{{cartid-env}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get a cart",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseurl}}/carts/:cartId",
+					"host": [
+						"{{baseurl}}"
+					],
+					"path": [
+						"carts",
+						":cartId"
+					],
+					"variable": [
+						{
+							"key": "cartId",
+							"value": "{{cartid-env}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Modify an item in the cart",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n   \"quantity\": 3\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseurl}}/carts/:cartId/items/:itemId",
+					"host": [
+						"{{baseurl}}"
+					],
+					"path": [
+						"carts",
+						":cartId",
+						"items",
+						":itemId"
+					],
+					"variable": [
+						{
+							"key": "cartId",
+							"value": "{{cartid-env}}"
+						},
+						{
+							"key": "itemId",
+							"value": "{{itemId-env}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Replace an item in the cart",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"productId\": 1709,\r\n  \"quantity\": 2\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseurl}}/carts/:cartId/items/:itemId",
+					"host": [
+						"{{baseurl}}"
+					],
+					"path": [
+						"carts",
+						":cartId",
+						"items",
+						":itemId"
+					],
+					"variable": [
+						{
+							"key": "cartId",
+							"value": "{{cartid-env}}"
+						},
+						{
+							"key": "itemId",
+							"value": "{{itemId-env}}"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseurl",
+			"value": ""
+		},
+		{
+			"key": "cartid-env",
+			"value": ""
+		},
+		{
+			"key": "productId-env",
+			"value": "",
+			"type": "default"
+		},
+		{
+			"key": "itemId-env",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
